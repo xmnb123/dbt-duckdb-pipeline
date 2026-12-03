@@ -14,7 +14,7 @@ A public dbt + DuckDB pipeline over ~692k real job postings, rebuilt and republi
 | --- | --- | --- |
 | **dbt pipeline** | sources → cleaned model → insight marts | [`analytics/models/`](analytics/models/) |
 | **Data tests** | `unique` / `not_null` on every mart grain | [`schema.yml`](analytics/models/schema.yml) |
-| **dbt docs** | lineage, descriptions, column tests | [Generate locally](#-docs) |
+| **dbt docs** | lineage, descriptions, column tests | [Live docs site](https://xmnb123.github.io/dbt-duckdb-pipeline/) |
 | **Public CI** | build + test + publish on every push | [Actions workflow](https://github.com/xmnb123/dbt-duckdb-pipeline/actions/workflows/dbt_buid.yml) |
 | **Environments** | local `dev` vs CI `prod` targets | [`ci/profiles.yml`](ci/profiles.yml) |
 | **Published warehouse** | one `ATTACH`, queryable by anyone | [Query it](#-query-the-published-warehouse) |
@@ -84,8 +84,9 @@ SELECT * FROM monthly_summary;
 
 ## 📖 Docs
 
-Docs are generated with `dbt docs generate` and served locally (see [Run it yourself](#-run-it-yourself)).
+Docs are generated with `dbt docs generate` and published to GitHub Pages:
 
+→ [xmnb123.github.io/dbt-duckdb-pipeline/]( https://xmnb123.github.io/dbt-duckdb-pipeline/)
 The site shows:
 
 - The full **lineage graph** (sources → models → marts)
